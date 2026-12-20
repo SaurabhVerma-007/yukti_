@@ -18,12 +18,12 @@ let bearIndex = 0,
 let fireworkTimers = [];
 const opened = new Set();
 const bearLines = [
-  'I’m on letter duty tonight!',
-  'No peeking. I promised.',
-  'Okay, one hint… there’s cake.',
-  'Did you see that shooting star?',
-  'I’ve already had two slices.',
-  'You didn’t hear that from me.',
+  'Hii Yukti 👋',
+  'Wanna know what’s inside?',
+  'Honestly, same 😂',
+  'He told me to wait till your birthday.',
+  'Should I ask him again?',
+  'Yeah… he said no 😭',
 ];
 byId('bear').onclick = function () {
   const speech = byId('speech');
