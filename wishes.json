@@ -1,0 +1,33 @@
+{
+  "greeting": "Happy Birthday,",
+  "name": "Yukti!",
+  "notes": [
+    [
+      "About the cake…",
+      "Okay, giving you a cake you can’t eat was a little unfair 😅 I hope you get the biggest slice of the real one today."
+    ],
+    [
+      "One birthday wish",
+      "I hope you get to leave work early today. And since you’re in Bangalore, I hope you actually get home early too 😂"
+    ],
+    [
+      "Also, Yukti…",
+      "I know how hard you work. And now you’re figuring things out on your own in a new city too. I’m really proud of you."
+    ],
+    [
+      "Random thought",
+      "It’s kinda funny that we met on some random website and now I’ve made you one for your birthday. I’m glad we got talking that day :)"
+    ]
+  ],
+  "farewell": "I hope this year is kind to you. Enjoy that extra slice of cake!",
+  "pops": [
+    "Extra cake for you!",
+    "One less Monday meeting",
+    "A seat on the metro!",
+    "A perfectly crispy dosa",
+    "A very good nap",
+    "All green lights today",
+    "One more wish!",
+    "A surprise day off"
+  ]
+}
