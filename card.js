@@ -17,6 +17,10 @@ let bearIndex = 0,
   popIndex = 0;
 let fireworkTimers = [];
 const opened = new Set();
+const specialGift = byId('special-gift');
+const letter = byId('letter');
+const letterScroll = byId('letter-scroll');
+const readingProgress = letter.querySelector('.letter-rule span');
 const bearLines = [
   'Hii Yukti 👋',
   'Wanna know what’s inside?',
@@ -93,6 +97,11 @@ function startParty() {
   byId('cake').disabled = false;
   byId('gift-hint').hidden = false;
   byId('note').hidden = true;
+  specialGift.hidden = true;
+  byId('letter-again').hidden = true;
+  byId('letter-again').textContent = 'Read the letter';
+  byId('open-letter').textContent = 'Tap to open';
+  byId('letter-text').textContent = '';
   byId('finale').hidden = true;
   byId('greeting').textContent = 'Four little wishes. Pick a gift!';
   byId('parcels').replaceChildren();
@@ -163,13 +172,53 @@ function readGift(button, i, title, message) {
       ? 'One gift left!'
       : remaining + ' gifts left!'
     : 'All four wishes are yours!';
-  if (!remaining) byId('finale').hidden = false;
-  const last = remaining ? note : byId('finale');
+  if (!remaining) {
+    byId('finale').hidden = false;
+    if (partyData.specialNote && specialGift.hidden) {
+      specialGift.hidden = false;
+      byId('letter-again').hidden = false;
+      animate(specialGift, [
+        { opacity: 0, transform: 'translateY(14px) scale(.94)' },
+        { opacity: 1, transform: 'none' },
+      ], 600);
+    }
+  }
+  const last = remaining ? note : specialGift.hidden ? byId('finale') : specialGift;
   if (last.getBoundingClientRect().bottom > height - 12)
     last.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth' });
 }
+
+// The letter is deliberately separate from the four short notes on the sprite sheet.
+function showLetter() {
+  if (!partyData?.specialNote || opened.size !== partyData.notes.length || letter.open) return;
+  byId('letter-text').textContent = partyData.specialNote;
+  byId('open-letter').textContent = 'Read again';
+  byId('letter-again').textContent = 'Reread the letter';
+  letter.showModal();
+  letterScroll.scrollTop = 0;
+  letterScroll.focus({ preventScroll: true });
+  updateProgress();
+}
+function updateProgress() {
+  if (!letter.open) return;
+  const total = letterScroll.scrollHeight - letterScroll.clientHeight;
+  const progress = total <= 0 ? 1 : Math.max(0, Math.min(1, letterScroll.scrollTop / total));
+  readingProgress.style.transform = 'scaleX(' + progress + ')';
+}
+specialGift.onclick = showLetter;
+byId('letter-again').onclick = showLetter;
+byId('close-letter').onclick = () => letter.close();
+letterScroll.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
+letter.addEventListener('click', (event) => {
+  if (event.target !== letter) return;
+  const bounds = letter.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+    event.clientY < bounds.top || event.clientY > bounds.bottom) letter.close();
+});
+
 function balloon() {
-  if (document.hidden || reduced.matches || byId('balloons').childElementCount >= 6) return;
+  if (document.hidden || letter.open || reduced.matches || byId('balloons').childElementCount >= 6) return;
   const i = balloonIndex++;
   const el = document.createElement('button');
   el.className = 'balloon';
@@ -242,11 +291,14 @@ function fireworks() {
       }, i * 440),
     );
 }
-byId('finale').onclick = () => {
+function celebrate() {
+  if (letter.open) letter.close();
   stopBalloons();
   setView('finish', 'farewell');
   fireworks();
-};
+}
+byId('finale').onclick = celebrate;
+byId('letter-finale').onclick = celebrate;
 byId('encore').onclick = fireworks;
 byId('restart').onclick = () => {
   fx.clearRect(0, 0, width, height);
